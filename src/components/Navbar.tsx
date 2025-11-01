@@ -36,10 +36,10 @@ const Navbar: React.FC = () => {
 
                 {/* ✅ Logo */}
                 <Image
-                    src="/navbar-logo.png"
+                    src={colorMode === "light" ? "/navbar-logo.png" : "/aidevly-logo-transparent.png"}
                     alt="Aidevly"
-                    height="70px"
-                    boxSize="60px"
+                    height="90px"
+
                     objectFit="contain"
                 />
 
