@@ -13,9 +13,12 @@ import {
     MenuList,
     MenuItem,
     useDisclosure,
+    Image
 } from "@chakra-ui/react";
 import { MoonIcon, SunIcon, HamburgerIcon } from "@chakra-ui/icons";
 import { Link as RouterLink } from "react-router-dom";
+
+// ✅ Import logo
 
 const Navbar: React.FC = () => {
     const { colorMode, toggleColorMode } = useColorMode();
@@ -30,16 +33,24 @@ const Navbar: React.FC = () => {
             width="100%"
         >
             <Flex align="center" maxW="1200px" mx="auto">
-                {/* Logo */}
-                <Text fontSize="lg" fontWeight="bold" as={RouterLink} to="/">
-                    Aidevly
-                </Text>
+
+                {/* ✅ Logo */}
+                <Image
+                    src="/navbar-logo.png"
+                    alt="Aidevly"
+                    height="70px"
+                    boxSize="60px"
+                    objectFit="contain"
+                />
+
+
 
                 <Flex flex="1" justify="flex-end" align="center">
-                    {/* Desktop Menu */}
+
+                {/* Desktop Menu */}
                     <HStack
                         spacing={3}
-                        display={{ base: "none", md: "flex" }} // hide on mobile
+                        display={{ base: "none", md: "flex" }}
                     >
                         <Button as={RouterLink} to="/courses" variant="ghost" color="white">
                             Courses
@@ -52,7 +63,7 @@ const Navbar: React.FC = () => {
                         </Button>
                     </HStack>
 
-                    {/* Dark mode Toggle */}
+                    {/* Dark Mode Toggle */}
                     <Tooltip label={colorMode === "light" ? "Switch to dark" : "Switch to light"}>
                         <IconButton
                             aria-label="Toggle color mode"
@@ -72,7 +83,7 @@ const Navbar: React.FC = () => {
                             variant="ghost"
                             color="white"
                             ml={2}
-                            display={{ base: "flex", md: "none" }} // show only mobile
+                            display={{ base: "flex", md: "none" }}
                             onClick={isOpen ? onClose : onOpen}
                         />
                         <MenuList bg={colorMode === "light" ? "white" : "gray.800"}>
