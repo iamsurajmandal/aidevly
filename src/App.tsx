@@ -8,6 +8,8 @@ import Signup from "./pages/Signup";
 import DashboardLayout from "./components/DashboardLayout";
 import Overview from "./pages/admin/Overview";
 import CoursesAdmin from "./pages/admin/CoursesAdmin";
+import InterviewSchedulePage from "./pages/InterviewSchedule.tsx";
+import InterviewSimulator from "./pages/InterviewSimulator.tsx";
 
 function App() {
     return (
@@ -18,6 +20,8 @@ function App() {
                 <Route path="/course/:id" element={<CourseDetail />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
+                <Route path="/interview-schedule" element={<InterviewSchedulePage />} />
+                <Route path="/interview-simulator" element={<InterviewSimulator />} />
 
                 {/* Admin routes */}
                 <Route path="/admin" element={
